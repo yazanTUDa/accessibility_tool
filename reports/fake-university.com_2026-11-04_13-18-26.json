@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "url": "https://www.fake-university.com/",
+    "scannedAt": "2026-11-04T12:20:39.690Z",
+    "scanDuration": "132.94 Sekunden",
+    "totalViolations": 3,
+    "modelUsed": "gemma4:e2b",
+    "aiEntriesValid": 3,
+    "ruleScope": "fourClasses"
+  },
+  "summary": {
+    "totalCritical": 2,
+    "totalSerious": 1,
+    "totalModerate": 0,
+    "totalMinor": 0,
+    "passedRules": 3,
+    "needsManualReview": 0,
+    "ruleComplianceRate": 50
+  },
+  "prioritizedIssues": [
+    {
+      "id": "image-alt",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "priorityScore": 5,
+      "summary": "Bild-Elemente benötigen Alternativtext, um ihre visuelle Information für Screenreader-Nutzer zugänglich zu machen.",
+      "recommendation": "Fügen Sie für alle Bilder, die nicht rein dekorativ sind, einen aussagekräftigen `alt`-Text hinzu. Verwenden Sie `alt=\"\"`, wenn das Bild nur dekorativen Zwecken dient.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer",
+      "nodesCount": 6,
+      "aiGenerated": true,
+      "inScope": true
+    },
+    {
+      "id": "label",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "priorityScore": 5,
+      "summary": "Formular-Elemente besitzen keine korrekte Beschriftung, was die Bedienbarkeit für Screenreader behindert.",
+      "recommendation": "Stellen Sie sicher, dass jedes Formularfeld ein korrektes `<label>`-Element über die `for`-Eigenschaft mit der entsprechenden `<input>`-ID verknüpft ist.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer",
+      "nodesCount": 1,
+      "aiGenerated": true,
+      "inScope": true
+    },
+    {
+      "id": "link-name",
+      "auditStatus": "violation",
+      "impact": "serious",
+      "priorityScore": 4,
+      "summary": "Links sind nicht beschreibend, da sie nur Bilder enthalten, was die Navigation für Nutzer mit Sehbehinderungen erschwert.",
+      "recommendation": "Stellen Sie sicher, dass alle Links einen klaren, textbasierten Namen haben, der den Zweck des Links beschreibt, anstatt nur Bilder zu verwenden.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer",
+      "nodesCount": 5,
+      "aiGenerated": true,
+      "inScope": true
+    }
+  ],
+  "rawViolations": [
+    {
+      "id": "image-alt",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer",
+      "nodesCount": 6,
+      "nodes": [
+        {
+          "html": "<img src=\"/images/fake-university-logo.png\" class=\"logo\">",
+          "target": [
+            ".navbar-brand > .logo"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/blog/article-grid-1.png\" class=\"img-fluid\">",
+          "target": [
+            "a[href$=\"article-1.html\"]:nth-child(1) > .img-fluid"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/blog/article-grid-2.png\" class=\"img-fluid\">",
+          "target": [
+            "a[href$=\"article-2.html\"]:nth-child(1) > .img-fluid"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/blog/article-grid-3.png\" class=\"img-fluid\">",
+          "target": [
+            "a[href$=\"article-3.html\"]:nth-child(1) > .img-fluid"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/cta/cta-secondary.png\">",
+          "target": [
+            "img[src$=\"cta-secondary.png\"]"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/fake-university-logo.png\" class=\"logo\">",
+          "target": [
+            "a[href=\"#\"] > .logo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "description": "Ensure every form element has a label",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer",
+      "nodesCount": 1,
+      "nodes": [
+        {
+          "html": "<input type=\"text\" class=\"form-control\">",
+          "target": [
+            "input"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link-name",
+      "auditStatus": "violation",
+      "impact": "serious",
+      "description": "Ensure links have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer",
+      "nodesCount": 5,
+      "nodes": [
+        {
+          "html": "<a class=\"navbar-brand\" href=\"/index.html\"><img src=\"/images/fake-university-logo.png\" class=\"logo\"></a>",
+          "target": [
+            ".navbar-brand"
+          ]
+        },
+        {
+          "html": "<a href=\"/blog/article-1.html\"><img src=\"/images/blog/article-grid-1.png\" class=\"img-fluid\"></a>",
+          "target": [
+            "a[href$=\"article-1.html\"]:nth-child(1)"
+          ]
+        },
+        {
+          "html": "<a href=\"/blog/article-2.html\"><img src=\"/images/blog/article-grid-2.png\" class=\"img-fluid\"></a>",
+          "target": [
+            "a[href$=\"article-2.html\"]:nth-child(1)"
+          ]
+        },
+        {
+          "html": "<a href=\"/blog/article-3.html\"><img src=\"/images/blog/article-grid-3.png\" class=\"img-fluid\"></a>",
+          "target": [
+            "a[href$=\"article-3.html\"]:nth-child(1)"
+          ]
+        },
+        {
+          "html": "<a href=\"#\"><img src=\"/images/fake-university-logo.png\" class=\"logo\"></a>",
+          "target": [
+            ".col > a[href=\"#\"]"
+          ]
+        }
+      ]
+    }
+  ]
+}

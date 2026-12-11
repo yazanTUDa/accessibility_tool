@@ -1,0 +1,22 @@
+{
+  "name": "accessibility-tool",
+  "version": "1.0.0",
+  "description": "GenAI based CLI tool for web accessibility audits with multi-format reports",
+  "main": "index.js",
+  "type": "module",
+  "bin": {"access-audit": "./index.js"},
+  "scripts": {
+    "start": "node index.js",
+    "scan": "node index.js scan",
+    "scan:full": "node index.js scan --html --pdf --csv"
+  },
+  "dependencies": {
+    "@axe-core/puppeteer": "^4.13.0",
+    "commander": "^15.0.0",
+    "dotenv": "^18.0.5",
+    "puppeteer": "^22.0.0"
+  },
+  "keywords": ["accessibility", "wcag", "a11y", "ai", "report"],
+  "author": "",
+  "license": "ISC"
+}

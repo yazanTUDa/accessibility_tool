@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake Bakery</title>
+</head>
+<body>
+<!-- > This HTML file is for testing purposes
+   It contains many web accessibility errors
+   in the categories image-alt (2), link-name (2), button-name (2) and label (2) <!-->
+
+<!-- > Error 1: no alt-tag for logo (image-alt) <!-->
+<img src="cookie.svg" width="100" height="100">
+<!-- > Error 2: no button name for search icon (button-name) <!-->
+<button type="button" class="search-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+<!-- > Error 3: no link name for basket (link-name) <!-->
+<a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart preview-icon"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>
+</a>
+<h1>Welcome to Fake Bakery</h1>
+
+<!-- > Error 4: no alt-tag for product photo (image-alt) <!-->
+<img src="bread.jpg" width="100" height="100">
+<h3>Bread</h3>
+
+<h2>Contact us</h2>
+<form action="#" method="post" onsubmit="return false">
+    <!-- > Error 5: no form label for name (label) <!-->
+    <div class="row"><span>Name</span><input type="text" name="name"></div>
+    <!-- > Error 6: no form label for message (label) <!-->
+    <div class="row"><span>Message</span><input type="text" name="message"></div>
+    <!-- > Error 7: no button name for submit button (button-name) <!-->
+    <button type="submit" ></button>
+</form>
+<!-- > Error 8: empty Link name (link-name)

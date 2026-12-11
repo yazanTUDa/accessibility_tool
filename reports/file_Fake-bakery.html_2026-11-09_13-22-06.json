@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "url": "file:///evaluation/Fake-bakery.html",
+    "scannedAt": "2026-11-09T12:23:35.034Z",
+    "scanDuration": "88.05 Sekunden",
+    "totalViolations": 4,
+    "modelUsed": "gemma4:e2b",
+    "aiEntriesValid": 4,
+    "ruleScope": "fourClasses"
+  },
+  "summary": {
+    "totalCritical": 3,
+    "totalSerious": 1,
+    "totalModerate": 0,
+    "totalMinor": 0,
+    "passedRules": 0,
+    "needsManualReview": 0,
+    "ruleComplianceRate": 0
+  },
+  "prioritizedIssues": [
+    {
+      "id": "button-name",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "priorityScore": 5,
+      "summary": "Die Schaltflächen haben keinen erkennbaren Text, was die Interaktion für Screenreader-Nutzer unmöglich macht.",
+      "recommendation": "Stellen Sie sicher, dass alle Buttons eindeutige und beschreibende Texte enthalten. Vermeiden Sie es, Buttons nur mit Symbolen oder leeren Tags zu versehen, um die Benutzerfreundlichkeit zu gewährleisten.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/button-name?application=axe-puppeteer",
+      "nodesCount": 2,
+      "aiGenerated": true,
+      "inScope": true
+    },
+    {
+      "id": "image-alt",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "priorityScore": 5,
+      "summary": "Bild-Elemente fehlen alternative Texte, wodurch ihre visuelle Bedeutung für sehbehinderte Nutzer verloren geht.",
+      "recommendation": "Fügen Sie allen `<img>`-Tags einen aussagekräftigen `alt`-Text hinzu, der den Inhalt des Bildes beschreibt. Wenn ein Bild rein dekorativ ist, verwenden Sie `alt=\"\"`.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer",
+      "nodesCount": 2,
+      "aiGenerated": true,
+      "inScope": true
+    },
+    {
+      "id": "label",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "priorityScore": 5,
+      "summary": "Formularfelder, insbesondere Eingabefelder, besitzen keine korrekte Beschriftung, was die korrekte Nutzung behindert.",
+      "recommendation": "Verknüpfen Sie jedes Formularfeld (`<input>`, `<textarea>`) explizit mit einem `<label>`-Element über das `for`/`id`-Attribut. Dies stellt sicher, dass die Formularfelder korrekt benannt sind.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer",
+      "nodesCount": 2,
+      "aiGenerated": true,
+      "inScope": true
+    },
+    {
+      "id": "link-name",
+      "auditStatus": "violation",
+      "impact": "serious",
+      "priorityScore": 4,
+      "summary": "Hyperlinks haben keinen aussagekräftigen Text, was es Nutzern erschwert, den Zielort des Links zu erkennen.",
+      "recommendation": "Stellen Sie sicher, dass alle Links einen klaren, deskriptiven Text verwenden, anstatt nur '#' oder generischen Platzhaltern. Dies verbessert die Auffindbarkeit und Barrierefreiheit der Navigation.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer",
+      "nodesCount": 2,
+      "aiGenerated": true,
+      "inScope": true
+    }
+  ],
+  "rawViolations": [
+    {
+      "id": "button-name",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "description": "Ensure buttons have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/button-name?application=axe-puppeteer",
+      "nodesCount": 2,
+      "nodes": [
+        {
+          "html": "<button type=\"button\" class=\"search-btn\">",
+          "target": [
+            ".search-btn"
+          ]
+        },
+        {
+          "html": "<button type=\"submit\"></button>",
+          "target": [
+            "button[type=\"submit\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "image-alt",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer",
+      "nodesCount": 2,
+      "nodes": [
+        {
+          "html": "<img src=\"cookie.svg\" width=\"100\" height=\"100\">",
+          "target": [
+            "img[src$=\"cookie.svg\"]"
+          ]
+        },
+        {
+          "html": "<img src=\"bread.jpg\" width=\"100\" height=\"100\">",
+          "target": [
+            "img[src$=\"bread.jpg\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "description": "Ensure every form element has a label",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer",
+      "nodesCount": 2,
+      "nodes": [
+        {
+          "html": "<input type=\"text\" name=\"name\">",
+          "target": [
+            "input[name=\"name\"]"
+          ]
+        },
+        {
+          "html": "<input type=\"text\" name=\"message\">",
+          "target": [
+            "input[name=\"message\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link-name",
+      "auditStatus": "violation",
+      "impact": "serious",
+      "description": "Ensure links have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer",
+      "nodesCount": 2,
+      "nodes": [
+        {
+          "html": "<a href=\"#\">",
+          "target": [
+            "a:nth-child(3)"
+          ]
+        },
+        {
+          "html": "<a href=\"#\"></a>",
+          "target": [
+            "a:nth-child(9)"
+          ]
+        }
+      ]
+    }
+  ]
+}

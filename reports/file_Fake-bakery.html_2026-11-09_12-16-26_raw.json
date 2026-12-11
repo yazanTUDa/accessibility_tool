@@ -1,0 +1,90 @@
+[
+  {
+    "id": "button-name",
+    "auditStatus": "violation",
+    "impact": "critical",
+    "description": "Ensure buttons have discernible text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/button-name?application=axe-puppeteer",
+    "nodesCount": 2,
+    "nodes": [
+      {
+        "html": "<button type=\"button\" class=\"search-btn\">",
+        "target": [
+          ".search-btn"
+        ]
+      },
+      {
+        "html": "<button type=\"submit\"></button>",
+        "target": [
+          "button[type=\"submit\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "image-alt",
+    "auditStatus": "violation",
+    "impact": "critical",
+    "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer",
+    "nodesCount": 2,
+    "nodes": [
+      {
+        "html": "<img src=\"cookie.svg\" width=\"100\" height=\"100\">",
+        "target": [
+          "img[src$=\"cookie.svg\"]"
+        ]
+      },
+      {
+        "html": "<img src=\"bread.jpg\" width=\"100\" height=\"100\">",
+        "target": [
+          "img[src$=\"bread.jpg\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "label",
+    "auditStatus": "violation",
+    "impact": "critical",
+    "description": "Ensure every form element has a label",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer",
+    "nodesCount": 2,
+    "nodes": [
+      {
+        "html": "<input type=\"text\" name=\"name\">",
+        "target": [
+          "input[name=\"name\"]"
+        ]
+      },
+      {
+        "html": "<input type=\"text\" name=\"message\">",
+        "target": [
+          "input[name=\"message\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "link-name",
+    "auditStatus": "violation",
+    "impact": "serious",
+    "description": "Ensure links have discernible text",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer",
+    "nodesCount": 2,
+    "nodes": [
+      {
+        "html": "<a href=\"#\">",
+        "target": [
+          "a:nth-child(3)"
+        ]
+      },
+      {
+        "html": "<a href=\"#\"></a>",
+        "target": [
+          "a:nth-child(9)"
+        ]
+      }
+    ]
+  }
+]

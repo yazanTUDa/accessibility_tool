@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "url": "https://www.fake-university.com/",
+    "scannedAt": "2026-10-26T08:46:10.374Z",
+    "scanDuration": "30.07 Sekunden",
+    "totalViolations": 3,
+    "modelUsed": "gemma2:2b",
+    "aiEntriesValid": 3,
+    "ruleScope": "fourClasses"
+  },
+  "summary": {
+    "totalCritical": 2,
+    "totalSerious": 1,
+    "totalModerate": 0,
+    "totalMinor": 0,
+    "passedRules": 3,
+    "needsManualReview": 0,
+    "ruleComplianceRate": 50
+  },
+  "prioritizedIssues": [
+    {
+      "id": "image-alt",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "priorityScore": 5,
+      "summary": "Die HTML-Tags <img> fehlen alternative Text-Einträge oder eine Rolle von \"none\" oder \"presentation\".",
+      "recommendation": "Fügen Sie für alle <img>-Elemente alternativ Text hinzu oder geben Sie ihnen eine Rolle von \"none\" oder \"presentation\".  Dies ermöglicht barrierefreie Darstellung für Nutzer mit Sehbehinderungen.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer",
+      "nodesCount": 6,
+      "aiGenerated": true,
+      "inScope": true
+    },
+    {
+      "id": "label",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "priorityScore": 5,
+      "summary": "Es fehlen Label für alle Formulare, die Form-Elemente benötigen Labels für barrierefreie Interaktion.",
+      "recommendation": "Fügen Sie Label für jede Form-Element ein. Dies ermöglicht barrierefreie Interaktion für Nutzer mit Lernschwierigkeiten oder Motor-Behinderungen.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer",
+      "nodesCount": 1,
+      "aiGenerated": true,
+      "inScope": true
+    },
+    {
+      "id": "link-name",
+      "auditStatus": "violation",
+      "impact": "serious",
+      "priorityScore": 4,
+      "summary": "Die Links benötigen verwertbare Text-Beschreibungen für barrierefreie Navigation.",
+      "recommendation": "Erstelle für Links verwertbare Text-Beschreibungen. Dies ermöglicht barrierefreie Navigation für Nutzer mit Seh- oder Lernschwierigkeiten.",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer",
+      "nodesCount": 5,
+      "aiGenerated": true,
+      "inScope": true
+    }
+  ],
+  "rawViolations": [
+    {
+      "id": "image-alt",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer",
+      "nodesCount": 6,
+      "nodes": [
+        {
+          "html": "<img src=\"/images/fake-university-logo.png\" class=\"logo\">",
+          "target": [
+            ".navbar-brand > .logo"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/blog/article-grid-1.png\" class=\"img-fluid\">",
+          "target": [
+            "a[href$=\"article-1.html\"]:nth-child(1) > .img-fluid"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/blog/article-grid-2.png\" class=\"img-fluid\">",
+          "target": [
+            "a[href$=\"article-2.html\"]:nth-child(1) > .img-fluid"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/blog/article-grid-3.png\" class=\"img-fluid\">",
+          "target": [
+            "a[href$=\"article-3.html\"]:nth-child(1) > .img-fluid"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/cta/cta-secondary.png\">",
+          "target": [
+            "img[src$=\"cta-secondary.png\"]"
+          ]
+        },
+        {
+          "html": "<img src=\"/images/fake-university-logo.png\" class=\"logo\">",
+          "target": [
+            "a[href=\"#\"] > .logo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "auditStatus": "violation",
+      "impact": "critical",
+      "description": "Ensure every form element has a label",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer",
+      "nodesCount": 1,
+      "nodes": [
+        {
+          "html": "<input type=\"text\" class=\"form-control\">",
+          "target": [
+            "input"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "link-name",
+      "auditStatus": "violation",
+      "impact": "serious",
+      "description": "Ensure links have discernible text",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer",
+      "nodesCount": 5,
+      "nodes": [
+        {
+          "html": "<a class=\"navbar-brand\" href=\"/index.html\"><img src=\"/images/fake-university-logo.png\" class=\"logo\"></a>",
+          "target": [
+            ".navbar-brand"
+          ]
+        },
+        {
+          "html": "<a href=\"/blog/article-1.html\"><img src=\"/images/blog/article-grid-1.png\" class=\"img-fluid\"></a>",
+          "target": [
+            "a[href$=\"article-1.html\"]:nth-child(1)"
+          ]
+        },
+        {
+          "html": "<a href=\"/blog/article-2.html\"><img src=\"/images/blog/article-grid-2.png\" class=\"img-fluid\"></a>",
+          "target": [
+            "a[href$=\"article-2.html\"]:nth-child(1)"
+          ]
+        },
+        {
+          "html": "<a href=\"/blog/article-3.html\"><img src=\"/images/blog/article-grid-3.png\" class=\"img-fluid\"></a>",
+          "target": [
+            "a[href$=\"article-3.html\"]:nth-child(1)"
+          ]
+        },
+        {
+          "html": "<a href=\"#\"><img src=\"/images/fake-university-logo.png\" class=\"logo\"></a>",
+          "target": [
+            ".col > a[href=\"#\"]"
+          ]
+        }
+      ]
+    }
+  ]
+}
