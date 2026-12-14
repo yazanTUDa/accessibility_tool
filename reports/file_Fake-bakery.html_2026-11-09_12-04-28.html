@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barrierefreiheits-Report – file:///C:/Users/yazan/WebstormProjects/accessibility-tool/evaluation/Fake-bakery.html</title>
+  <style>
+    :root { --ink: #111; --text: #262626; --muted: #5f5f5f; --line: #e2e2df; --soft: #f6f6f4; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; padding: 0 24px; color: var(--text); background: #fff; line-height: 1.65;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace; font-size: 0.92em; overflow-wrap: anywhere; }
+    h1, h2, h3, h4, p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 12px; top: 12px; background: #fff; border: 2px solid var(--ink); padding: 8px 14px; z-index: 10; }
+
+    /* Head */
+    .top { padding: 64px 0 32px; border-bottom: 2px solid var(--ink); }
+    .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); margin: 10px 0 12px; }
+    .lead { color: var(--muted); max-width: 560px; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px 32px; margin: 32px 0 0; }
+    .meta dt { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .meta dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+
+    section { padding: 40px 0 8px; }
+    h2 { font-size: 1.25rem; color: var(--ink); letter-spacing: -0.01em; }
+    .sub { color: var(--muted); margin: 2px 0 24px; }
+
+    /* Overview */
+    .overview { display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: center; }
+    .gauge { text-align: center; }
+    .donut { width: 160px; height: 160px; }
+    .cap { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stat { padding: 14px 0 14px 16px; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+    .stat-count { display: block; font-size: 2rem; font-weight: 700; line-height: 1.2; color: var(--ink); }
+    .stat-label { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--muted); }
+    .dotmark { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .stack { display: flex; height: 6px; background: var(--line); margin-top: 16px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 0.9rem; color: var(--muted); margin-top: 12px; }
+    .facts strong { color: var(--ink); }
+    .callout { margin-top: 28px; padding: 14px 18px; background: var(--soft); border-left: 3px solid var(--ink); font-size: 0.92rem; }
+
+    /* Problems */
+    .issues { border-top: 1px solid var(--ink); }
+    .issue { padding: 28px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+    .issue-head { display: flex; gap: 20px; align-items: flex-start; }
+    .rank { font-size: 1.5rem; font-weight: 300; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.2; min-width: 36px; }
+    h3 { font-size: 1.1rem; color: var(--ink); }
+    .issue-sub { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 6px; font-size: 0.88rem; color: var(--muted); }
+    .badge { display: inline-block; padding: 1px 10px; border: 1.5px solid; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: #fff; white-space: nowrap; }
+    .prio { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .dots { display: inline-flex; gap: 3px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ink); }
+    .dot.on { background: var(--ink); }
+    .prio-text { color: var(--ink); }
+
+    .issue-body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin: 18px 0 0 56px; }
+    h4 { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .recommendation { border-left: 3px solid var(--ink); padding-left: 16px; }
+    .examples { margin: 18px 0 0 56px; }
+    .examples li { background: var(--soft); padding: 3px 10px; margin-top: 4px; }
+    .issue-foot { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0 56px; font-size: 0.85rem; color: var(--muted); }
+
+    /* Tabkes */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px 10px 0; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { border-bottom: 1px solid var(--ink); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+    th:last-child { text-align: right; padding-right: 0; }
+
+    .page-foot { margin-top: 48px; padding: 20px 0 48px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+    
+    .badge.critical { color: #b71c1c; border-color: #b71c1c; }
+    .dotmark.critical { background: #b71c1c; }
+    .badge.serious { color: #b45309; border-color: #b45309; }
+    .dotmark.serious { background: #b45309; }
+    .badge.moderate { color: #8a6d00; border-color: #8a6d00; }
+    .dotmark.moderate { background: #8a6d00; }
+    .badge.minor { color: #1b5e20; border-color: #1b5e20; }
+    .dotmark.minor { background: #1b5e20; }
+
+    @media (max-width: 720px) {
+      .overview { grid-template-columns: 1fr; gap: 24px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .issue-body, .examples, .issue-foot { margin-left: 0; }
+      .issue-body { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { padding: 0; font-size: 10.5pt; }
+      .top { padding-top: 0; }
+      .skip { display: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Hauptinhalt springen</a>
+  <div class="wrap">
+    <header class="top">
+      <p class="eyebrow">Accessibility Audit · WCAG 2.1 AA</p>
+      <h1>Barrierefreiheits-Report</h1>
+      <p class="lead">Automatische Analyse mit axe-core und GenAI-gestützter Priorisierung der gefundenen Barrieren.</p>
+      <dl class="meta">
+        <div><dt>Geprüfte URL</dt><dd>file:///C:/Users/yazan/WebstormProjects/accessibility-tool/evaluation/Fake-bakery.html</dd></div>
+        <div><dt>Datum</dt><dd>9. November 2026 um 12:05</dd></div>
+        <div><dt>Modell</dt><dd>gemma2:2b</dd></div>
+        <div><dt>Dauer</dt><dd>66.73 Sekunden</dd></div>
+      </dl>
+    </header>
+
+    <main id="main">
+      <section aria-labelledby="h-summary">
+        <h2 id="h-summary">Überblick</h2>
+        <p class="sub">Regelerfüllung und Verteilung der Verstöße nach Auswirkung.</p>
+        <div class="overview">
+          <div class="gauge">
+            
+    <svg class="donut" viewBox="0 0 140 140" role="img" aria-label="Regelerfüllung 0 Prozent">
+      <circle cx="70" cy="70" r="54" fill="none" stroke="#e6e6e3" stroke-width="10"/>
+      <circle cx="70" cy="70" r="54" fill="none" stroke="#111" stroke-width="10"
+              stroke-linecap="butt" stroke-dasharray="0.00 339.29"
+              transform="rotate(-90 70 70)"/>
+      <text x="70" y="70" text-anchor="middle" dominant-baseline="central"
+            font-size="28" font-weight="700" fill="#111">0 %</text>
+    </svg>
+            <p class="cap">Regelerfüllung</p>
+          </div>
+          <div>
+            <ul class="stats" aria-label="Verstöße nach Auswirkung">
+        <li class="stat">
+          <span class="stat-count">3</span>
+          <span class="stat-label"><span class="dotmark critical"></span>Kritisch</span>
+        </li>
+        <li class="stat">
+          <span class="stat-count">1</span>
+          <span class="stat-label"><span class="dotmark serious"></span>Ernst</span>
+        </li>
+        <li class="stat">
+          <span class="stat-count">0</span>
+          <span class="stat-label"><span class="dotmark moderate"></span>Mittel</span>
+        </li>
+        <li class="stat">
+          <span class="stat-count">0</span>
+          <span class="stat-label"><span class="dotmark minor"></span>Gering</span>
+        </li>
+            </ul>
+            <div class="stack" aria-hidden="true"><span style="width:75%;background:#b71c1c"></span><span style="width:25%;background:#b45309"></span></div>
+            <p class="facts">
+              <span><strong>4</strong> Verstöße gesamt</span>
+              <span><strong>0</strong> bestandene Regeln</span>
+              <span><strong>0</strong> mit manuellem Prüfbedarf</span>
+            </p>
+          </div>
+        </div>
+        <p class="callout"><strong>Hinweis:</strong> Die Regelerfüllung gibt den Anteil bestandener automatischer Prüfregeln an. Sie ist kein Nachweis der WCAG- oder BFSG-Konformität.</p>
+      </section>
+
+      <section aria-labelledby="h-issues">
+        <h2 id="h-issues">Priorisierte Probleme</h2>
+        <p class="sub">Mit Lösungsvorschlägen, wichtigste zuerst.</p>
+        <ol class="issues">
+        <li class="issue">
+          <article aria-labelledby="issue-0">
+            <header class="issue-head">
+              <span class="rank" aria-hidden="true">01</span>
+              <div>
+                <h3 id="issue-0"><code>button-name</code></h3>
+                <p class="issue-sub">
+                  <span class="badge critical">Kritisch</span>
+                  <span class="prio"><span>Priorität</span> <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span>
+            <span class="prio-text">5 von 5</span></span>
+                  <span>2 betroffene Elemente</span>
+                </p>
+              </div>
+            </header>
+
+            <div class="issue-body">
+              <div>
+                <h4>Zusammenfassung</h4>
+                <p>Der Text der Buttons ist nicht ausreichend aussagekräftig und beeinträchtigt die Nutzbarkeit der Webseite für Menschen mit Behinderungen.</p>
+              </div>
+              <div class="recommendation">
+                <h4>Empfehlung</h4>
+                <p>Überprüfen Sie, ob die Buttons eindeutig und informativ formuliert sind, damit Nutzer mit Behinderungen die Funktionalität der Buttons verstehen können. Stellen Sie sicher, dass die Buttons über einen Text oder ein Symbol verfügen, das den Kontext und die Funktion des Buttons darstellt.</p>
+              </div>
+            </div>
+
+            <div class="examples"><h4>Beispiele</h4><ul><li><code>.search-btn</code></li><li><code>button[type=&quot;submit&quot;]</code></li></ul></div>
+
+            <p class="issue-foot">
+              <span>Quelle: axe-core + GenAI</span>
+              <span><a href="https://dequeuniversity.com/rules/axe/4.13/button-name?application=axe-puppeteer">Dokumentation zu button-name</a></span>
+            </p>
+          </article>
+        </li>
+        <li class="issue">
+          <article aria-labelledby="issue-1">
+            <header class="issue-head">
+              <span class="rank" aria-hidden="true">02</span>
+              <div>
+                <h3 id="issue-1"><code>image-alt</code></h3>
+                <p class="issue-sub">
+                  <span class="badge critical">Kritisch</span>
+                  <span class="prio"><span>Priorität</span> <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span>
+            <span class="prio-text">5 von 5</span></span>
+                  <span>2 betroffene Elemente</span>
+                </p>
+              </div>
+            </header>
+
+            <div class="issue-body">
+              <div>
+                <h4>Zusammenfassung</h4>
+                <p>Es fehlen Alternativtexte für die Bilder auf der Webseite, was für Menschen mit Sehbehinderungen sehr schwierig sein kann.</p>
+              </div>
+              <div class="recommendation">
+                <h4>Empfehlung</h4>
+                <p>Fügen Sie für alle Bilder auf der Website Alternativtexte (alt-Attribute) hinzu, um eine Beschreibung zu liefern, die Text zu den Bildern für Nutzer mit Sehbehinderungen ermöglicht. Das alt-Attribute sollte die Funktion und den Kontext des Bildes beschreiben.</p>
+              </div>
+            </div>
+
+            <div class="examples"><h4>Beispiele</h4><ul><li><code>img[src$=&quot;cookie.svg&quot;]</code></li><li><code>img[src$=&quot;bread.jpg&quot;]</code></li></ul></div>
+
+            <p class="issue-foot">
+              <span>Quelle: axe-core + GenAI</span>
+              <span><a href="https://dequeuniversity.com/rules/axe/4.13/image-alt?application=axe-puppeteer">Dokumentation zu image-alt</a></span>
+            </p>
+          </article>
+        </li>
+        <li class="issue">
+          <article aria-labelledby="issue-2">
+            <header class="issue-head">
+              <span class="rank" aria-hidden="true">03</span>
+              <div>
+                <h3 id="issue-2"><code>label</code></h3>
+                <p class="issue-sub">
+                  <span class="badge critical">Kritisch</span>
+                  <span class="prio"><span>Priorität</span> <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span>
+            <span class="prio-text">5 von 5</span></span>
+                  <span>2 betroffene Elemente</span>
+                </p>
+              </div>
+            </header>
+
+            <div class="issue-body">
+              <div>
+                <h4>Zusammenfassung</h4>
+                <p>Es fehlen Labels für die Formulare, was für Menschen mit Lernschwierigkeiten oder Sehbehinderungen eine Herausforderung darstellen kann.</p>
+              </div>
+              <div class="recommendation">
+                <h4>Empfehlung</h4>
+                <p>Integrieren Sie Labels für alle Formulare, um eine deutliche Verbindung zwischen den Elementen und der Funktion zu gewährleisten. Das Label sollte den Zweck und die Funktion des Formular-Elements klar kommunizieren.</p>
+              </div>
+            </div>
+
+            <div class="examples"><h4>Beispiele</h4><ul><li><code>input[name=&quot;name&quot;]</code></li><li><code>input[name=&quot;message&quot;]</code></li></ul></div>
+
+            <p class="issue-foot">
+              <span>Quelle: axe-core + GenAI</span>
+              <span><a href="https://dequeuniversity.com/rules/axe/4.13/label?application=axe-puppeteer">Dokumentation zu label</a></span>
+            </p>
+          </article>
+        </li>
+        <li class="issue">
+          <article aria-labelledby="issue-3">
+            <header class="issue-head">
+              <span class="rank" aria-hidden="true">04</span>
+              <div>
+                <h3 id="issue-3"><code>link-name</code></h3>
+                <p class="issue-sub">
+                  <span class="badge serious">Ernst</span>
+                  <span class="prio"><span>Priorität</span> <span class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span>
+            <span class="prio-text">4 von 5</span></span>
+                  <span>2 betroffene Elemente</span>
+                </p>
+              </div>
+            </header>
+
+            <div class="issue-body">
+              <div>
+                <h4>Zusammenfassung</h4>
+                <p>Die Links sind nicht unbedingt aussagekräftig, was zu Problemen bei der Navigation führen kann.</p>
+              </div>
+              <div class="recommendation">
+                <h4>Empfehlung</h4>
+                <p>Fügen Sie für alle Links auf der Webseite Text hinzu, der die Funktion und den Kontext des Links klar und deutlich darstellt. Dies erleichtert den Nutzern die Navigation auf der Webseite und ermöglicht ihnen eine höhere Akzeptanz.</p>
+              </div>
+            </div>
+
+            <div class="examples"><h4>Beispiele</h4><ul><li><code>a:nth-child(3)</code></li><li><code>a:nth-child(9)</code></li></ul></div>
+
+            <p class="issue-foot">
+              <span>Quelle: axe-core + GenAI</span>
+              <span><a href="https://dequeuniversity.com/rules/axe/4.13/link-name?application=axe-puppeteer">Dokumentation zu link-name</a></span>
+            </p>
+          </article>
+        </li></ol>
+      </section>
+
+      <section aria-labelledby="h-raw">
+        <h2 id="h-raw">Technische Details</h2>
+        <p class="sub">Alle von axe-core gefundenen Regelverstöße (Rohdaten).</p>
+        <div class="table-wrap">
+          <table>
+            <caption style="position:absolute;left:-9999px;">Von axe-core gefundene Regelverstöße</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nr.</th>
+                <th scope="col">Regel-ID</th>
+                <th scope="col">Auswirkung</th>
+                <th scope="col">Beschreibung</th>
+                <th scope="col">Elemente</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td>1</td>
+            <td><code>button-name</code></td>
+            <td><span class="badge critical">Kritisch</span></td>
+            <td>Ensure buttons have discernible text</td>
+            <td class="num">2</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><code>image-alt</code></td>
+            <td><span class="badge critical">Kritisch</span></td>
+            <td>Ensure &lt;img&gt; elements have alternative text or a role of none or presentation</td>
+            <td class="num">2</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><code>label</code></td>
+            <td><span class="badge critical">Kritisch</span></td>
+            <td>Ensure every form element has a label</td>
+            <td class="num">2</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><code>link-name</code></td>
+            <td><span class="badge serious">Ernst</span></td>
+            <td>Ensure links have discernible text</td>
+            <td class="num">2</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      <p>Dieser Report wurde automatisch erzeugt. Automatische Tests erkennen nur einen Teil der Barrieren; für eine vollständige Prüfung ist eine manuelle Überprüfung durch Fachpersonen nötig.</p>
+    </footer>
+  </div>
+</body>
+</html>
